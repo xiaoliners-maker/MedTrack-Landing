@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MedTrack — Smart Medication Adherence</title>
+<link rel="stylesheet" href="css/style.css"/>
+
+<!-- Favicons for different sizes -->
+<link rel="icon" type="image/png" sizes="16x16" href="logo1.png">
+<link rel="icon" type="image/png" sizes="32x32" href="logo1.png">
+<link rel="icon" type="image/png" sizes="64x64" href="logo1.png">
+<link rel="icon" type="image/png" sizes="128x128" href="logo1.png">
+<link rel="icon" type="image/png" sizes="256x256" href="logo1.png">
+<link rel="apple-touch-icon" sizes="180x180" href="logo1.png">
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     NAV
+════════════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container nav-inner">
+
+<a href class="nav-logo">
+  <div class="nav-logo-mark">
+    <img src="logo.png" alt="MedTrack Logo">
+  </div>
+  <div class="nav-logo-text">Med<span>Track</span></div>
+</a>
+
+    <div class="nav-links">
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#features">Features</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="#waitlist" class="btn btn--primary btn--sm">Get Early Access</a>
+    </div>
+
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+      <i data-lucide="menu" style="width:22px;height:22px;"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" role="dialog" aria-modal="true">
+  <button class="menu-close" id="menu-close" aria-label="Close">
+    <i data-lucide="x" style="width:22px;height:22px;"></i>
+  </button>
+  <a href="#problem">Problem</a>
+  <a href="#solution">Solution</a>
+  <a href="#features">Features</a>
+  <a href="#doctors">Doctors</a>
+  <a href="#faq">FAQ</a>
+  <a href="#waitlist" class="btn btn--primary btn--lg">Get Early Access</a>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="orb" style="width:460px;height:460px;top:-80px;right:-60px;background:rgba(52,93,167,.10);animation-delay:0s;"></div>
+  <div class="orb" style="width:340px;height:340px;bottom:-50px;left:-60px;background:rgba(75,180,222,.12);animation-delay:-7s;"></div>
+  <div class="orb" style="width:200px;height:200px;top:40%;left:48%;background:rgba(239,219,203,.28);animation-delay:-13s;"></div>
+
+  <!-- Floating geometric shapes -->
+  <div class="shape" style="top:16%;right:10%;opacity:.4;animation-delay:-2s;">
+    <svg width="34" height="38" viewBox="0 0 34 38" fill="none"><polygon points="17,2 32,36 2,36" stroke="#4BB4DE" stroke-width="2" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="shape" style="bottom:18%;left:6%;opacity:.3;animation-delay:-9s;">
+    <svg width="26" height="30" viewBox="0 0 26 30" fill="none"><polygon points="13,2 24,28 2,28" stroke="#345DA7" stroke-width="2" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="shape" style="top:58%;right:7%;opacity:.35;animation-delay:-5s;">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="#EFDBCB" stroke-width="2"/></svg>
+  </div>
+
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Left: content -->
+      <div>
+        <div class="hero-eyebrow anim-up">
+          <div class="badge badge--live">
+            <div class="pulse-dot pulse-dot--navy"></div>
+            <span>Now in Beta — Limited Access</span>
+          </div>
+        </div>
+
+        <h1 class="t-hero anim-up d1">
+          Close the<br><span class="t-hl">Information</span><br>Black Hole
+        </h1>
+
+        <p class="t-body fw-light t-soft anim-up d2" style="max-width:520px;margin-top:18px;line-height:1.74;">
+          Physicians fly blind between clinic visits. <strong class="fw-semi t-mid">MedTrack</strong> gives you real-time visibility into whether your chronic patients are actually taking their maintenance medications — so you can intervene before it becomes a crisis.
+        </p>
+
+        <div class="hero-actions anim-up d3">
+          <a href="#waitlist" class="btn btn--primary btn--lg">
+            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            Request Early Access
+          </a>
+          <a href="#solution" class="btn btn--outline btn--lg">
+            <i data-lucide="play-circle" style="width:16px;height:16px;"></i>
+            See How It Works
+          </a>
+        </div>
+
+        <div class="hero-stats anim-up d4">
+          <div>
+            <div class="stat-val">50%</div>
+            <div class="stat-label">of chronic patients miss doses weekly</div>
+          </div>
+          <div>
+            <div class="stat-val">$290B</div>
+            <div class="stat-label">lost annually to non-adherence</div>
+          </div>
+          <div>
+            <div class="stat-val stat-val--p">0%</div>
+            <div class="stat-label">real-time physician visibility today</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Dashboard UI Mock -->
+      <div class="dash-visual anim-up d5">
+        <div class="dash-glow"></div>
+        <div class="dash">
+          <div class="dash-titlebar">
+            <div class="win-dot win-dot--r"></div>
+            <div class="win-dot win-dot--y"></div>
+            <div class="win-dot win-dot--g"></div>
+            <span class="dash-url">medtrack.app/dashboard</span>
+            <div class="dash-live">
+              <div class="pulse-dot pulse-dot--sky"></div>
+              <span>Live</span>
+            </div>
+          </div>
+          <div class="dash-body">
+            <!-- Patient list -->
+            <div>
+              <div class="dash-col-label">Patients Today</div>
+              <div class="patient-row p-taken">
+                <div class="p-dot" style="background:var(--clr-sky);"></div>
+                <div class="p-info">
+                  <div class="p-name"><span>Sarah M.</span><span class="pct" style="color:var(--clr-sky-d);">97%</span></div>
+                  <div class="p-sub"><span>Metformin</span><span>8:03 AM</span></div>
+                </div>
+              </div>
+              <div class="patient-row p-missed">
+                <div class="p-dot" style="background:var(--clr-navy);"></div>
+                <div class="p-info">
+                  <div class="p-name"><span>Robert K.</span><span class="pct" style="color:var(--clr-navy);">61%</span></div>
+                  <div class="p-sub"><span>Lisinopril</span><span>Expected 9:00</span></div>
+                </div>
+              </div>
+              <div class="patient-row p-taken">
+                <div class="p-dot" style="background:var(--clr-sky);"></div>
+                <div class="p-info">
+                  <div class="p-name"><span>Ana P.</span><span class="pct" style="color:var(--clr-sky-d);">89%</span></div>
+                  <div class="p-sub"><span>Atorvastatin</span><span>7:45 AM</span></div>
+                </div>
+              </div>
+              <div class="patient-row p-late">
+                <div class="p-dot" style="background:var(--clr-sand-d);"></div>
+                <div class="p-info">
+                  <div class="p-name"><span>James T.</span><span class="pct" style="color:#9A7B60;">74%</span></div>
+                  <div class="p-sub"><span>Metoprolol</span><span>Expected 8:30</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- Chart + alerts -->
+            <div>
+              <div class="chart-block">
+                <div class="chart-header">
+                  <span class="t-mono t-faint" style="text-transform:uppercase;letter-spacing:.08em;">7-Day Adherence</span>
+                  <span class="t-mono fw-semi" style="font-size:12px;color:var(--clr-sky-d);">82%</span>
+                </div>
+                <div class="chart-bars">
+                  <div class="chart-bar-col"><div class="chart-bar" style="height:78%;background:rgba(75,180,222,.4);"></div><span class="chart-day">M</span></div>
+                  <div class="chart-bar-col"><div class="chart-bar" style="height:85%;background:rgba(75,180,222,.4);"></div><span class="chart-day">T</span></div>
+                  <div class="chart-bar-col"><div class="chart-bar" style="height:91%;background:rgba(75,180,222,.4);"></div><span class="chart-day">W</span></div>
+                  <div class="chart-bar-col"><div class="chart-bar" style="height:64%;background:rgba(52,93,167,.55);"></div><span class="chart-day">T</span></div>
+                  <div class="chart-bar-col"><div class="chart-bar" style="height:88%;background:rgba(75,180,222,.4);"></div><span class="chart-day">F</span></div>
+                  <div class="chart-bar-col"><div class="chart-bar" style="height:95%;background:var(--clr-sky);"></div><span class="chart-day">S</span></div>
+                  <div class="chart-bar-col"><div class="chart-bar" style="height:82%;background:rgba(75,180,222,.4);"></div><span class="chart-day">S</span></div>
+                </div>
+              </div>
+              <div class="alert-row">
+                <div class="alert-tile alert-tile--warn">
+                  <i data-lucide="alert-triangle" style="width:13px;height:13px;stroke:var(--clr-navy);flex-shrink:0;margin-top:1px;"></i>
+                  <div><div class="alert-title t-navy">Missed Alert</div><div class="alert-body">Robert K. — 2nd miss</div></div>
+                </div>
+                <div class="alert-tile alert-tile--ok">
+                  <i data-lucide="check-circle" style="width:13px;height:13px;stroke:var(--clr-sky-d);flex-shrink:0;margin-top:1px;"></i>
+                  <div><div class="alert-title" style="color:var(--clr-sky-d);">Milestone</div><div class="alert-body">Sarah M. — 30-day streak</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PROBLEM
+════════════════════════════════════════════════════════ -->
+<section id="problem" class="section">
+  <div class="orb" style="width:260px;height:260px;top:-40px;right:-40px;background:rgba(52,93,167,.08);animation-delay:-2s;"></div>
+  <div class="container">
+    <div class="problem-grid">
+
+      <div class="reveal-left">
+        <div class="section-tag"><span>The Problem</span></div>
+        <h2 class="t-h1">Physicians make <span class="t-hl">critical decisions</span> with missing data</h2>
+        <p class="t-body fw-light t-soft" style="max-width:440px;margin-top:14px;">Maintenance medications only work when patients take them consistently. The current system has no mechanism to verify this between visits.</p>
+
+        <div class="timeline" style="margin-top:var(--sp-8);">
+          <div class="tl-item">
+            <span class="tl-num">01</span>
+            <div class="tl-track"><div class="tl-dot" style="background:var(--clr-sky);"></div><div class="tl-line"></div></div>
+            <p class="tl-text t-mid fw-mid">Doctor prescribes maintenance medication</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-num">02</span>
+            <div class="tl-track"><div class="tl-dot" style="background:var(--clr-ink-dim);"></div><div class="tl-line"></div></div>
+            <p class="tl-text">Patient leaves — no monitoring begins</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-num">03</span>
+            <div class="tl-track"><div class="tl-dot" style="background:#9A7B60;"></div><div class="tl-line"></div></div>
+            <p class="tl-text" style="color:#9A7B60;">Patient misses doses, knowingly or not</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-num">04</span>
+            <div class="tl-track"><div class="tl-dot" style="background:var(--clr-navy);"></div><div class="tl-line"></div></div>
+            <p class="tl-text t-navy">Condition worsens silently between visits</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-num">05</span>
+            <div class="tl-track"><div class="tl-dot" style="background:var(--clr-navy);"></div></div>
+            <p class="tl-text t-navy fw-semi">Emergency or complication — preventable</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prob-cards reveal-right">
+        <div class="card card--interactive">
+          <div class="icon-box icon-box--md icon-box--navy" style="margin-bottom:14px;">
+            <i data-lucide="eye-off" style="width:20px;height:20px;stroke:var(--clr-navy);stroke-width:1.8;"></i>
+          </div>
+          <h3 class="t-h3" style="margin-bottom:8px;">The Information Void</h3>
+          <p class="t-sm t-soft">Doctors see patients every 3–6 months. What happens between visits? Nobody knows. Patients self-report — often inaccurately — leading to decisions based on incomplete data.</p>
+        </div>
+        <div class="card card--interactive">
+          <div class="icon-box icon-box--md icon-box--sand" style="margin-bottom:14px;">
+            <i data-lucide="shield-off" style="width:20px;height:20px;stroke:#9A7B60;stroke-width:1.8;"></i>
+          </div>
+          <h3 class="t-h3" style="margin-bottom:8px;">Adherence is Invisible</h3>
+          <p class="t-sm t-soft">Over 50% of patients with chronic conditions don't take medications as prescribed. Physicians have zero real-time visibility into whether a pill was actually swallowed.</p>
+        </div>
+        <div class="card card--interactive">
+          <div class="icon-box icon-box--md icon-box--sky" style="margin-bottom:14px;">
+            <i data-lucide="trending-down" style="width:20px;height:20px;stroke:var(--clr-sky-d);stroke-width:1.8;"></i>
+          </div>
+          <h3 class="t-h3" style="margin-bottom:8px;">Poor Outcomes by Default</h3>
+          <p class="t-sm t-soft">When adherence data is missing, treatment adjustments are guesswork. This drives preventable complications, hospitalizations, and billions in avoidable costs.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SOLUTION
+════════════════════════════════════════════════════════ -->
+<section id="solution" class="section">
+  <div class="orb" style="width:300px;height:300px;top:-50px;left:-50px;background:rgba(75,180,222,.10);animation-delay:-5s;"></div>
+  <div class="container">
+    <div class="solution-grid">
+
+      <div class="reveal-left">
+        <div class="section-tag"><span>The Solution</span></div>
+        <h2 class="t-h1">Real-time visibility <span class="t-hl">between visits</span></h2>
+        <p class="t-body fw-light t-soft" style="max-width:420px;margin-top:14px;">MedTrack bridges the gap between prescriptions and outcomes — giving physicians actionable data and patients the support to stay on track.</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-track"><div class="step-num">01</div><div class="step-vline"></div></div>
+            <div class="step-body">
+              <div class="step-icon">
+                <div class="icon-box icon-box--sm icon-box--sky">
+                  <i data-lucide="smartphone" style="width:15px;height:15px;stroke:var(--clr-sky-d);stroke-width:1.8;"></i>
+                </div>
+              </div>
+              <h3 class="t-h3" style="margin-bottom:5px;">Patient logs each dose via web-app</h3>
+              <p class="t-sm t-soft">Simple, frictionless dose logging with smart reminders. Optional photo verification or NFC smart cap integration for tamper-proof confirmation.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-track"><div class="step-num">02</div><div class="step-vline"></div></div>
+            <div class="step-body">
+              <div class="step-icon">
+                <div class="icon-box icon-box--sm icon-box--sky">
+                  <i data-lucide="shield-check" style="width:15px;height:15px;stroke:var(--clr-sky-d);stroke-width:1.8;"></i>
+                </div>
+              </div>
+              <h3 class="t-h3" style="margin-bottom:5px;">Encrypted sync to physician dashboard</h3>
+              <p class="t-sm t-soft">All adherence data is HIPAA-compliant, end-to-end encrypted, and synced in real-time to your secure physician dashboard.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-track"><div class="step-num">03</div><div class="step-vline"></div></div>
+            <div class="step-body">
+              <div class="step-icon">
+                <div class="icon-box icon-box--sm icon-box--sky">
+                  <i data-lucide="bar-chart-2" style="width:15px;height:15px;stroke:var(--clr-sky-d);stroke-width:1.8;"></i>
+                </div>
+              </div>
+              <h3 class="t-h3" style="margin-bottom:5px;">Intelligent adherence analytics</h3>
+              <p class="t-sm t-soft">MedTrack surfaces patterns, flags missed doses, calculates streaks, and predicts at-risk patients before outcomes deteriorate.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-track"><div class="step-num">04</div></div>
+            <div class="step-body">
+              <div class="step-icon">
+                <div class="icon-box icon-box--sm icon-box--sky">
+                  <i data-lucide="bell-dot" style="width:15px;height:15px;stroke:var(--clr-sky-d);stroke-width:1.8;"></i>
+                </div>
+              </div>
+              <h3 class="t-h3" style="margin-bottom:5px;">Automated alerts &amp; nudges</h3>
+              <p class="t-sm t-soft">Configurable alerts notify physicians of critical non-adherence. Patients receive tailored reminders without overwhelming them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="phone-wrap reveal-right">
+        <div class="phone-glow"></div>
+        <div class="phone">
+          <div class="phone-bar">
+            <span class="phone-time">9:41</span>
+            <div class="phone-island"></div>
+            <div class="phone-bat"></div>
+          </div>
+          <div class="phone-body">
+            <p class="phone-greet-sm">Good Morning, Sarah</p>
+            <p class="phone-greet-lg">Today's Medications</p>
+            <div class="med-row med-row--done">
+              <div class="med-check med-check--done">
+                <i data-lucide="check" style="width:12px;height:12px;stroke:#fff;stroke-width:3;"></i>
+              </div>
+              <div>
+                <div class="med-name med-name--done">Metformin 500mg</div>
+                <div class="med-time">8:00 AM · Taken ✓</div>
+              </div>
+            </div>
+            <div class="med-row med-row--done">
+              <div class="med-check med-check--done">
+                <i data-lucide="check" style="width:12px;height:12px;stroke:#fff;stroke-width:3;"></i>
+              </div>
+              <div>
+                <div class="med-name med-name--done">Atorvastatin 20mg</div>
+                <div class="med-time">8:00 AM · Taken ✓</div>
+              </div>
+            </div>
+            <div class="med-row med-row--pending">
+              <div class="med-check med-check--pending"></div>
+              <div>
+                <div class="med-name med-name--pending">Lisinopril 10mg</div>
+                <div class="med-time">6:00 PM · Upcoming</div>
+              </div>
+            </div>
+            <div class="streak-block">
+              <div class="streak-num">30</div>
+              <div class="streak-sub">Day adherence streak 🔥</div>
+              <div class="streak-pips">
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:rgba(75,180,222,.28);"></div>
+                <div class="streak-pip" style="background:var(--clr-navy);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FEATURES
+════════════════════════════════════════════════════════ -->
+<section id="features" class="section">
+  <div class="container reveal">
+    <div style="text-align:center;">
+      <div class="section-tag section-tag--center"><span>Features</span></div>
+      <h2 class="t-h1" style="max-width:500px;margin:0 auto 12px;">Everything you need to <span class="t-hl">close the gap</span></h2>
+      <p class="t-body fw-light t-soft" style="max-width:440px;margin:0 auto;">Built for the realities of clinical practice — not a tech demo.</p>
+    </div>
+
+    <div class="feat-grid">
+      <div class="card card--interactive">
+        <div class="feat-card-head">
+          <div class="icon-box icon-box--sm icon-box--navy">
+            <i data-lucide="zap" style="width:17px;height:17px;stroke:var(--clr-navy);stroke-width:1.8;"></i>
+          </div>
+          <span class="feat-tag feat-tag--navy">Live</span>
+        </div>
+        <h3 class="t-h4" style="margin-bottom:6px;">Real-Time Sync</h3>
+        <p class="t-sm t-soft">Dose logs appear on your dashboard within seconds of patient confirmation — no waiting until the next appointment.</p>
+      </div>
+
+      <div class="card card--interactive">
+        <div class="feat-card-head">
+          <div class="icon-box icon-box--sm icon-box--sky">
+            <i data-lucide="cpu" style="width:17px;height:17px;stroke:var(--clr-sky-d);stroke-width:1.8;"></i>
+          </div>
+        </div>
+        <h3 class="t-h4" style="margin-bottom:6px;">AI Risk Scoring</h3>
+        <p class="t-sm t-soft">Machine learning flags patients at risk of non-adherence before it becomes a problem, based on behavioral patterns.</p>
+      </div>
+
+      <div class="card card--interactive">
+        <div class="feat-card-head">
+          <div class="icon-box icon-box--sm icon-box--navy">
+            <i data-lucide="bell" style="width:17px;height:17px;stroke:var(--clr-navy);stroke-width:1.8;"></i>
+          </div>
+        </div>
+        <h3 class="t-h4" style="margin-bottom:6px;">Smart Alerts</h3>
+        <p class="t-sm t-soft">Configurable thresholds trigger Slack, email, or in-app alerts when a patient misses critical doses.</p>
+      </div>
+
+      <div class="card card--interactive">
+        <div class="feat-card-head">
+          <div class="icon-box icon-box--sm icon-box--ink">
+            <i data-lucide="activity" style="width:17px;height:17px;stroke:var(--clr-ink-mid);stroke-width:1.8;"></i>
+          </div>
+        </div>
+        <h3 class="t-h4" style="margin-bottom:6px;">Adherence Analytics</h3>
+        <p class="t-sm t-soft">Weekly and monthly reports with trend lines, heatmaps, and dose-time correlation data per patient or cohort.</p>
+      </div>
+
+      <div class="card card--interactive">
+        <div class="feat-card-head">
+          <div class="icon-box icon-box--sm icon-box--sky">
+            <i data-lucide="link-2" style="width:17px;height:17px;stroke:var(--clr-sky-d);stroke-width:1.8;"></i>
+          </div>
+        </div>
+        <h3 class="t-h4" style="margin-bottom:6px;">EHR Integration</h3>
+        <p class="t-sm t-soft">Native connectors for Epic, Cerner, and Athena. Adherence data flows directly into the patient record.</p>
+      </div>
+
+      <div class="card card--interactive">
+        <div class="feat-card-head">
+          <div class="icon-box icon-box--sm icon-box--ink">
+            <i data-lucide="message-square" style="width:17px;height:17px;stroke:var(--clr-ink-mid);stroke-width:1.8;"></i>
+          </div>
+        </div>
+        <h3 class="t-h4" style="margin-bottom:6px;">Secure Messaging</h3>
+        <p class="t-sm t-soft">HIPAA-compliant in-app messaging lets physicians check in without scheduling a full appointment.</p>
+      </div>
+
+      <div class="card card--interactive">
+        <div class="feat-card-head">
+          <div class="icon-box icon-box--sm icon-box--sand">
+            <i data-lucide="package" style="width:17px;height:17px;stroke:#9A7B60;stroke-width:1.8;"></i>
+          </div>
+          <span class="feat-tag feat-tag--sky">Hardware</span>
+        </div>
+        <h3 class="t-h4" style="margin-bottom:6px;">Smart Cap Support</h3>
+        <p class="t-sm t-soft">NFC-enabled pill bottle caps provide tamper-proof logging — no trust required, data speaks for itself.</p>
+      </div>
+
+      <div class="card card--interactive">
+        <div class="feat-card-head">
+          <div class="icon-box icon-box--sm icon-box--sky">
+            <i data-lucide="globe" style="width:17px;height:17px;stroke:var(--clr-sky-d);stroke-width:1.8;"></i>
+          </div>
+        </div>
+        <h3 class="t-h4" style="margin-bottom:6px;">Multi-Language</h3>
+        <p class="t-sm t-soft">Patient app supports 12 languages. Reminders are delivered in the patient's preferred language automatically.</p>
+      </div>
+
+      <div class="card card--interactive">
+        <div class="feat-card-head">
+          <div class="icon-box icon-box--sm icon-box--ink">
+            <i data-lucide="lock" style="width:17px;height:17px;stroke:var(--clr-ink-mid);stroke-width:1.8;"></i>
+          </div>
+        </div>
+        <h3 class="t-h4" style="margin-bottom:6px;">HIPAA Compliant</h3>
+        <p class="t-sm t-soft">End-to-end encryption, SOC 2 Type II certified infrastructure. Your patients' data is safe, always.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     STATS  (dark ocean section)
+════════════════════════════════════════════════════════ -->
+<section id="stats" class="section">
+  <div class="orb" style="width:380px;height:380px;top:-80px;right:-60px;background:rgba(75,180,222,.08);animation-delay:-4s;"></div>
+  <div class="container reveal">
+    <div style="text-align:center;">
+      <div class="section-tag section-tag--center" style="--clr-navy:var(--clr-sky);"><span style="color:var(--clr-sky);">Why Choose Us</span></div>
+      <h2 class="t-h1 t-white" style="max-width:540px;margin:0 auto;">Boost Your <span style="color:var(--clr-sky);font-weight:700;">Patient Outcomes</span></h2>
+      <p class="t-body fw-light" style="max-width:480px;margin:16px auto 0;color:rgba(255,255,255,.55);">Physicians who use MedTrack see measurable improvements within weeks of onboarding.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-big"><span data-count="68" data-suffix="%">0%</span></div>
+        <div class="stat-desc">reduction in preventable hospital readmissions among MedTrack patients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-big"><span data-count="3.2" data-suffix="×" data-decimals="1">0×</span></div>
+        <div class="stat-desc">more adherence data per patient compared to self-reporting alone</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-big"><span data-count="800" data-suffix="+">0+</span></div>
+        <div class="stat-desc">physicians already on the early access waitlist and counting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     EXPERIENCE  (skill bars)
+════════════════════════════════════════════════════════ -->
+<section id="experience" class="section">
+  <div class="container">
+    <div class="exp-grid">
+      <div class="reveal-left">
+        <div class="section-tag"><span>Track Record</span></div>
+        <h2 class="t-h1">Pay for <span class="t-hl">Qualified</span> Outcomes</h2>
+        <p class="t-body fw-light t-soft" style="max-width:420px;margin-top:14px;margin-bottom:var(--sp-8);">MedTrack stays ahead of the curve with clinical data analytics. Our platform leads the field with precision monitoring and actionable insights that make a real difference.</p>
+        <a href="#waitlist" class="btn btn--primary">
+          <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+          Discover More
+        </a>
+      </div>
+      <div class="reveal-right">
+        <div class="skill-item">
+          <div class="skill-row"><span>Patient Satisfaction</span><span class="skill-pct">98%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="--pct:98%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span>Adherence Improvement</span><span class="skill-pct">100%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="--pct:100%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span>On-Time Alert Delivery</span><span class="skill-pct">100%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="--pct:100%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span>EHR Integration Success Rate</span><span class="skill-pct">95%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="--pct:95%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     DOCTORS / TESTIMONIALS
+════════════════════════════════════════════════════════ -->
+<section id="doctors" class="section">
+  <div class="orb" style="width:320px;height:320px;bottom:-60px;right:-50px;background:rgba(52,93,167,.08);animation-delay:-3s;"></div>
+  <div class="container reveal">
+    <div style="text-align:center;">
+      <div class="section-tag section-tag--center"><span>For Physicians</span></div>
+      <h2 class="t-h1" style="max-width:560px;margin:0 auto 40px;">Doctors using MedTrack <span class="t-hl">see results fast</span></h2>
+    </div>
+
+    <div class="doc-kpi-row">
+      <div><div class="doc-kpi-val">3.2×</div><div class="doc-kpi-lbl">more adherence data per patient</div></div>
+      <div><div class="doc-kpi-val">68%</div><div class="doc-kpi-lbl">reduction in preventable readmissions</div></div>
+      <div><div class="doc-kpi-val">12 min</div><div class="doc-kpi-lbl">saved per consultation on history-taking</div></div>
+    </div>
+
+    <div class="testi-grid">
+      <div class="card card--interactive">
+        <div class="testi-stars">
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+        </div>
+        <i data-lucide="message-square" class="testi-quote-icon" style="width:22px;height:22px;stroke:var(--clr-navy);fill:var(--clr-navy);"></i>
+        <p class="testi-text">I used to guess whether my diabetic patients were actually taking their Metformin between visits. MedTrack eliminated that guesswork entirely. I caught three patients on a downward spiral before they ended up in the ER.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Dr. Priya Nair</div>
+            <div class="testi-role">Endocrinologist · UCSF Medical Center</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card--interactive">
+        <div class="testi-stars">
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+        </div>
+        <i data-lucide="message-square" class="testi-quote-icon" style="width:22px;height:22px;stroke:var(--clr-navy);fill:var(--clr-navy);"></i>
+        <p class="testi-text">The adherence heatmap is incredible. I can see at a glance that my hypertension patient is consistent on weekdays but drops off on weekends. That one insight changed how I coach him entirely.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Dr. Marcus Webb</div>
+            <div class="testi-role">Cardiologist · Cleveland Clinic</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card--interactive">
+        <div class="testi-stars">
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+          <i data-lucide="star" style="width:13px;height:13px;stroke:var(--clr-sand-d);fill:var(--clr-sand);"></i>
+        </div>
+        <i data-lucide="message-square" class="testi-quote-icon" style="width:22px;height:22px;stroke:var(--clr-navy);fill:var(--clr-navy);"></i>
+        <p class="testi-text">My patients actually love it. The streak feature makes them competitive about taking their medication. One patient told me it feels like a fitness tracker — that's exactly the engagement we needed.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Dr. Amara Osei</div>
+            <div class="testi-role">Internal Medicine · Johns Hopkins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════════════════ -->
+<section id="faq" class="section">
+  <div class="container reveal">
+    <div style="text-align:center;margin-bottom:var(--sp-12);">
+      <div class="section-tag section-tag--center"><span>FAQ</span></div>
+      <h2 class="t-h1" style="max-width:480px;margin:0 auto;">Frequently Asked <span class="t-hl">Questions</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q">What services does MedTrack offer?
+          <div class="faq-icon">
+            <i data-lucide="plus"></i>
+          </div>
+        </button>
+        <div class="faq-a"><p>MedTrack provides real-time medication adherence monitoring, AI-powered risk scoring, physician dashboards, HIPAA-compliant data sync, and patient mobile apps with smart reminders and streak tracking.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How does MedTrack approach a new practice?
+          <div class="faq-icon">
+            <i data-lucide="plus"></i>
+          </div>
+        </button>
+        <div class="faq-a"><p>Every onboarding starts with a discovery call to understand your patient population, EHR environment, and goals. From there, we configure dashboards, assign a success manager, and have you live within 48 hours.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Will I be involved throughout the process?
+          <div class="faq-icon">
+            <i data-lucide="plus"></i>
+          </div>
+        </button>
+        <div class="faq-a"><p>Absolutely. You'll have regular check-ins, configurable alert thresholds, and direct access to our team. Your preferences shape how MedTrack works for your patients.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How do I get started with early access?
+          <div class="faq-icon">
+            <i data-lucide="plus"></i>
+          </div>
+        </button>
+        <div class="faq-a"><p>Simply enter your email in the waitlist section below. Early access members receive 3 months free, lifetime pricing lock, and a dedicated onboarding call. We'll reach out within 24 hours.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is MedTrack HIPAA compliant?
+          <div class="faq-icon">
+            <i data-lucide="plus"></i>
+          </div>
+        </button>
+        <div class="faq-a"><p>Yes. MedTrack is fully HIPAA-compliant with end-to-end encryption, SOC 2 Type II certified infrastructure, and Business Associate Agreements available for all paid plans.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     WAITLIST / EARLY ACCESS CTA
+════════════════════════════════════════════════════════ -->
+<section id="waitlist" class="section">
+  <div class="orb" style="width:420px;height:420px;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(52,93,167,.07);filter:blur(80px);position:absolute;pointer-events:none;"></div>
+  <div class="orb" style="width:260px;height:260px;top:0;right:0;background:rgba(75,180,222,.08);filter:blur(70px);pointer-events:none;"></div>
+
+  <div class="container reveal" style="position:relative;z-index:1;">
+    <div class="waitlist-inner">
+
+      <div class="badge badge--navy" style="margin:0 auto var(--sp-6);display:inline-flex;">
+        <i data-lucide="mail" style="width:10px;height:10px;"></i>
+        <span>Early Access — Limited Spots</span>
+      </div>
+
+      <h2 class="t-h1" style="max-width:460px;margin:0 auto var(--sp-3);">Ready to close the <span class="t-hl">information gap?</span></h2>
+      <p class="t-body fw-light t-soft" style="max-width:420px;margin:0 auto var(--sp-8);">Join 800+ physicians already on the waitlist. Early access members get 3 months free and lifetime pricing lock.</p>
+
+      <div class="waitlist-card">
+        <div id="form-state">
+          <div class="role-tabs">
+            <button class="role-tab active" onclick="selectRole(this)">Physician</button>
+            <button class="role-tab" onclick="selectRole(this)">Practice Manager</button>
+            <button class="role-tab" onclick="selectRole(this)">Researcher</button>
+          </div>
+          <div class="email-row">
+            <input type="email" id="email-input" class="email-input" placeholder="your@email.com" autocomplete="email"/>
+            <button class="btn btn--primary" id="submit-btn" onclick="submitWaitlist()">
+              <span id="submit-label">Join Waitlist</span>
+              <i id="submit-arrow" data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+              <div id="submit-spinner" class="spinner" style="display:none;"></div>
+            </button>
+          </div>
+          <p class="t-xs t-faint" style="margin-top:10px;text-align:center;">No spam. No credit card. Unsubscribe anytime.</p>
+          <div class="waitlist-avatars">
+            <div class="avatar-stack">
+              <div class="avatar-item">P</div>
+              <div class="avatar-item">M</div>
+              <div class="avatar-item">A</div>
+              <div class="avatar-item">J</div>
+              <div class="avatar-item">L</div>
+            </div>
+            <span class="t-sm t-soft"><strong class="fw-semi t-mid">800+</strong> physicians already joined</span>
+          </div>
+        </div>
+
+        <div id="success-state" style="text-align:center;">
+          <div class="success-icon">
+            <i data-lucide="check-circle" style="width:36px;height:36px;stroke:var(--clr-sky-d);stroke-width:1.6;"></i>
+          </div>
+          <h2 class="t-h1" style="margin-bottom:10px;">You're on the list!</h2>
+          <p class="t-body t-soft" style="margin-bottom:8px;">Welcome to MedTrack. We'll reach out soon with your early access details.</p>
+          <p class="t-mono t-navy" id="success-email"></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER  — Properly structured 4-column layout
+════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+
+      <!-- Brand column -->
+<div>
+  <div class="footer-logo-wrap">
+    <div class="footer-logo-mark">
+      <img src="logo.png" alt="MedTrack Logo">
+    </div>
+    <div class="footer-logo-text">Med<span>Track</span></div>
+  </div>
+
+  <p class="footer-brand-desc">
+    We focus on the needs of physicians and patients to improve chronic disease outcomes and close the medication adherence gap.
+  </p>
+
+  <div class="footer-trust">
+    <div class="trust-badge">
+      <i data-lucide="shield-check" style="width:9px;height:9px;"></i>
+      HIPAA Compliant
+    </div>
+    <div class="trust-badge">
+      <i data-lucide="award" style="width:9px;height:9px;"></i>
+      SOC 2 Type II
+    </div>
+  </div>
+
+  <div class="social-row">
+    <a href="#" class="social-btn" aria-label="Twitter">
+      <i data-lucide="twitter" style="width:14px;height:14px;"></i>
+    </a>
+    <a href="#" class="social-btn" aria-label="LinkedIn">
+      <i data-lucide="linkedin" style="width:14px;height:14px;"></i>
+    </a>
+    <a href="#" class="social-btn" aria-label="Facebook">
+      <i data-lucide="facebook" style="width:14px;height:14px;"></i>
+    </a>
+  </div>
+</div>
+
+      <!-- Quick Links -->
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-col-list">
+          <li><a href="#"><i data-lucide="home" style="width:13px;height:13px;opacity:.5;"></i>Home</a></li>
+          <li><a href="#problem"><i data-lucide="alert-circle" style="width:13px;height:13px;opacity:.5;"></i>The Problem</a></li>
+          <li><a href="#solution"><i data-lucide="lightbulb" style="width:13px;height:13px;opacity:.5;"></i>Solution</a></li>
+          <li><a href="#features"><i data-lucide="layers" style="width:13px;height:13px;opacity:.5;"></i>Features</a></li>
+          <li><a href="#doctors"><i data-lucide="activity" style="width:13px;height:13px;opacity:.5;"></i>For Doctors</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-col-list">
+          <li><a href="#"><i data-lucide="smartphone" style="width:13px;height:13px;opacity:.5;"></i>Patient App</a></li>
+          <li><a href="#"><i data-lucide="monitor" style="width:13px;height:13px;opacity:.5;"></i>Physician Dashboard</a></li>
+          <li><a href="#"><i data-lucide="link-2" style="width:13px;height:13px;opacity:.5;"></i>EHR Integration</a></li>
+          <li><a href="#"><i data-lucide="bar-chart-2" style="width:13px;height:13px;opacity:.5;"></i>Analytics</a></li>
+          <li><a href="#"><i data-lucide="package" style="width:13px;height:13px;opacity:.5;"></i>Smart Caps</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div class="footer-col-title">Contact Us</div>
+        <ul class="footer-col-list">
+          <li>
+            <a href="mailto:info@medtrack.app">
+              <i data-lucide="mail" style="width:13px;height:13px;opacity:.5;"></i>
+              info@medtrack.app
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i data-lucide="map-pin" style="width:13px;height:13px;opacity:.5;"></i>
+              San Francisco, CA
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i data-lucide="shield" style="width:13px;height:13px;opacity:.5;"></i>
+              HIPAA Compliance
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i data-lucide="help-circle" style="width:13px;height:13px;opacity:.5;"></i>
+              Support Center
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        <i data-lucide="shield-check" style="width:12px;height:12px;stroke:var(--clr-sky);"></i>
+        <span>&copy; 2026 MedTrack Health, Inc. All rights reserved.</span>
+      </div>
+      <div class="footer-legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Security</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Lucide icons — render after full DOM parse
+  if (window.lucide) {
+    lucide.createIcons();
+  } else {
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  }
+</script>
+</body>
+</html>
